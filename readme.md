@@ -17,7 +17,7 @@ features:
   - cover art fetching
 ```
 
-> local cover art is served by a bridge service (rot.sh) using the media id, it logs nothing and only discord's servers fetch the image
+> local cover art is served by a bridge service (jellyrpc.rot.sh) using the media id, it logs nothing and only discord's servers fetch the image
 
 ## install
 

@@ -57,9 +57,9 @@ func TestBuildPresenceArtwork(t *testing.T) {
 		expected string
 	}{
 		{"public uses jellyfin", false, jellyfin.ProviderIDs{Tmdb: "42"}, jfURL + "/Items/movie-id/Images/Primary?fillWidth=400&quality=85"},
-		{"local sends all ids", true, jellyfin.ProviderIDs{Tmdb: "42", Imdb: "tt123", Tvdb: "7"}, "https://rot.sh/poster?imdb=tt123&tmdb=42&tvdb=7&type=movie"},
-		{"local imdb and tvdb", true, jellyfin.ProviderIDs{Imdb: "tt123", Tvdb: "7"}, "https://rot.sh/poster?imdb=tt123&tvdb=7&type=movie"},
-		{"local tvdb only", true, jellyfin.ProviderIDs{Tvdb: "7"}, "https://rot.sh/poster?tvdb=7&type=movie"},
+		{"local sends all ids", true, jellyfin.ProviderIDs{Tmdb: "42", Imdb: "tt123", Tvdb: "7"}, "https://jellyrpc.rot.sh/poster?imdb=tt123&tmdb=42&tvdb=7&type=movie"},
+		{"local imdb and tvdb", true, jellyfin.ProviderIDs{Imdb: "tt123", Tvdb: "7"}, "https://jellyrpc.rot.sh/poster?imdb=tt123&tvdb=7&type=movie"},
+		{"local tvdb only", true, jellyfin.ProviderIDs{Tvdb: "7"}, "https://jellyrpc.rot.sh/poster?tvdb=7&type=movie"},
 		{"local with no ids", true, jellyfin.ProviderIDs{}, "jellyfin"},
 	}
 
@@ -93,9 +93,9 @@ func TestBuildPresenceEpisodeArtwork(t *testing.T) {
 		seriesIDs  jellyfin.ProviderIDs
 		expected   string
 	}{
-		{"series ids only", false, jellyfin.ProviderIDs{}, jellyfin.ProviderIDs{Tvdb: "79414"}, "https://rot.sh/poster?series_tvdb=79414&type=episode"},
-		{"episode and series ids", false, jellyfin.ProviderIDs{Tvdb: "555"}, jellyfin.ProviderIDs{Tmdb: "42511", Imdb: "tt0816407"}, "https://rot.sh/poster?series_imdb=tt0816407&series_tmdb=42511&tvdb=555&type=episode"},
-		{"episode art", true, jellyfin.ProviderIDs{Tvdb: "555"}, jellyfin.ProviderIDs{Tmdb: "42511"}, "https://rot.sh/poster?art=episode&series_tmdb=42511&tvdb=555&type=episode"},
+		{"series ids only", false, jellyfin.ProviderIDs{}, jellyfin.ProviderIDs{Tvdb: "79414"}, "https://jellyrpc.rot.sh/poster?series_tvdb=79414&type=episode"},
+		{"episode and series ids", false, jellyfin.ProviderIDs{Tvdb: "555"}, jellyfin.ProviderIDs{Tmdb: "42511", Imdb: "tt0816407"}, "https://jellyrpc.rot.sh/poster?series_imdb=tt0816407&series_tmdb=42511&tvdb=555&type=episode"},
+		{"episode art", true, jellyfin.ProviderIDs{Tvdb: "555"}, jellyfin.ProviderIDs{Tmdb: "42511"}, "https://jellyrpc.rot.sh/poster?art=episode&series_tmdb=42511&tvdb=555&type=episode"},
 		{"no ids at all", true, jellyfin.ProviderIDs{}, jellyfin.ProviderIDs{}, "jellyfin"},
 	}
 

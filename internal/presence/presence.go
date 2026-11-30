@@ -8,7 +8,7 @@ import (
 )
 
 // will probably make the bridge open source and self hostable, making this configurable in future
-const bridgeAPI = "https://rot.sh/poster"
+const bridgeAPI = "https://jellyrpc.rot.sh/poster"
 
 // jellyfin reports time in 100ns ticks so 1e7 of them make a second
 const ticksPerSecond = 10000000
